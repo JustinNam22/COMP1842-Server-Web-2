@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 const Vocab = mongoose.model('Vocab');
 
-// Lấy toàn bộ
 exports.list_all_words = (req, res) => {
     Vocab.find({}, (err, words) => {
         if (err) res.send(err);
@@ -9,7 +8,6 @@ exports.list_all_words = (req, res) => {
     });
 };
 
-// Tạo mới
 exports.create_a_word = (req, res) => {
     const newWord = new Vocab(req.body);
     newWord.save((err, word) => {
@@ -18,7 +16,6 @@ exports.create_a_word = (req, res) => {
     });
 };
 
-// Lấy 1
 exports.read_a_word = (req, res) => {
     Vocab.findById(req.params.wordId, (err, word) => {
         if (err) res.send(err);
@@ -26,7 +23,6 @@ exports.read_a_word = (req, res) => {
     });
 };
 
-// Cập nhật
 exports.update_a_word = (req, res) => {
     Vocab.findOneAndUpdate(
         { _id: req.params.wordId },
@@ -39,7 +35,6 @@ exports.update_a_word = (req, res) => {
     );
 };
 
-// Xoá
 exports.delete_a_word = (req, res) => {
     Vocab.deleteOne({ _id: req.params.wordId }, err => {
         if (err) res.send(err);
@@ -50,7 +45,6 @@ exports.delete_a_word = (req, res) => {
     });
 };
 
-// Tìm kiếm theo name hoặc ID
 exports.getStudent = async (req, res) => {
     const { name, id } = req.query;
 
@@ -59,10 +53,10 @@ exports.getStudent = async (req, res) => {
 
         if (name) {
             student = await Vocab.find({
-                Name: { $regex: name, $options: 'i' } // gần đúng tên
+                Name: { $regex: name, $options: 'i' } 
             });
         } else if (id) {
-            student = await Vocab.findOne({ ID: id }); // chính xác mã số
+            student = await Vocab.findOne({ ID: id }); 
         }
 
         if (student) {
